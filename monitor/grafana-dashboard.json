@@ -1,0 +1,762 @@
+{
+  "title": "Agent Trust - Fleet & Drift Detection",
+  "uid": "agent-trust-fleet",
+  "schemaVersion": 39,
+  "timezone": "browser",
+  "refresh": "10s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "agent_id",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${DS_PROMETHEUS}"
+        },
+        "query": "label_values(agent_cpu_percent, agent_id)",
+        "includeAll": true,
+        "multi": true,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        }
+      },
+      {
+        "name": "drift_type",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${DS_PROMETHEUS}"
+        },
+        "query": "label_values(agent_cpu_percent, drift_type)",
+        "includeAll": true,
+        "multi": true,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Fleet Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": 2,
+      "title": "CPU % by agent",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "agent_cpu_percent{agent_id=~\"$agent_id\", drift_type=~\"$drift_type\"}",
+          "legendFormat": "{{agent_id}} ({{drift_type}})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "title": "Memory (MiB) by agent",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "agent_memory_usage_mib{agent_id=~\"$agent_id\", drift_type=~\"$drift_type\"}",
+          "legendFormat": "{{agent_id}} ({{drift_type}})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "mbytes"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "title": "Network TX / RX bytes (per interval) by agent",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "agent_network_tx_bytes{agent_id=~\"$agent_id\", drift_type=~\"$drift_type\"}",
+          "legendFormat": "{{agent_id}} tx"
+        },
+        {
+          "expr": "agent_network_rx_bytes{agent_id=~\"$agent_id\", drift_type=~\"$drift_type\"}",
+          "legendFormat": "{{agent_id}} rx"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "title": "Error rate & avg task execution time by agent",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "agent_error_rate{agent_id=~\"$agent_id\", drift_type=~\"$drift_type\"}",
+          "legendFormat": "{{agent_id}} error_rate"
+        },
+        {
+          "expr": "agent_avg_task_execution_ms{agent_id=~\"$agent_id\", drift_type=~\"$drift_type\"}",
+          "legendFormat": "{{agent_id}} exec_ms"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Drift Detection",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      }
+    },
+    {
+      "id": 11,
+      "title": "Agents currently in confirmed drift",
+      "type": "stat",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 18
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "sum(agent_drift_confirmed{agent_id=~\"$agent_id\"})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 12,
+      "title": "Ground truth vs detector: drift-confirmed agents by category",
+      "type": "timeseries",
+      "description": "sum by (category) of agent_drift_category - one line per drift category, fleet-wide count of agents currently confirmed as that category. 'ambiguous' means confirmed drift but no clear category (see CATEGORY_MARGIN_RATIO in drift_detector.py).",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 6,
+        "y": 18
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "sum by (category) (agent_drift_category{agent_id=~\"$agent_id\"})",
+          "legendFormat": "{{category}}"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "IsolationForest anomaly score by agent",
+      "type": "timeseries",
+      "description": "Negative = more anomalous per the ensemble. Can stay positive even during confirmed drift if it was the z-score safety net (not the ensemble) that fired.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 22
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "agent_drift_anomaly_score{agent_id=~\"$agent_id\"}",
+          "legendFormat": "{{agent_id}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 14,
+      "title": "Per-category raw z-score signal (pre-confirmation)",
+      "type": "timeseries",
+      "description": "Average z-score of each category's features, published every cycle regardless of confirmation - watch a category's score build up before it flips to confirmed.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 22
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "agent_drift_category_score{agent_id=~\"$agent_id\"}",
+          "legendFormat": "{{agent_id}} / {{category}}"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Drift confirmed (1) vs not (0) by agent",
+      "type": "state-timeline",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 30
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "agent_drift_confirmed{agent_id=~\"$agent_id\"}",
+          "legendFormat": "{{agent_id}}"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "title": "Stress Test Evaluation",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 38
+      }
+    },
+    {
+      "id": 21,
+      "title": "Ground truth: raw drift_active by agent (from the agent itself, pre-detection)",
+      "type": "state-timeline",
+      "description": "agent_drift_active, published directly by data-generation/multi_drift_agent.py & stress_test_agent.py - this is what actually happened, independent of the detector. Compare against panel 15 (the detector's confirmed verdict) to see false negatives (gaps here with no matching block there) and detection lag (a block here starting before the matching block in panel 15).",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 39
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "agent_drift_active{agent_id=~\"$agent_id\", drift_type=~\"$drift_type\"}",
+          "legendFormat": "{{agent_id}} ({{drift_type}})"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "title": "Live prediction accuracy (drift vs normal)",
+      "type": "stat",
+      "description": "Fleet-wide average of agent_drift_prediction_correct - the fraction of currently-processed samples where the detector's confirmed-or-not verdict matches ground truth drift_active. Published per row by monitor/realtime_monitor.py.",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 47
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "avg(agent_drift_prediction_correct{agent_id=~\"$agent_id\"})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "thresholds": {
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 0.8
+              },
+              {
+                "color": "green",
+                "value": 0.95
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 23,
+      "title": "Live category accuracy (confirmed drift only)",
+      "type": "stat",
+      "description": "Fleet-wide average of agent_drift_category_correct - only published on rows where drift is confirmed, so this reads 'of the drift we've confirmed, how often did we name the right category'.",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 47
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "avg(agent_drift_category_correct{agent_id=~\"$agent_id\"})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "thresholds": {
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 0.7
+              },
+              {
+                "color": "green",
+                "value": 0.9
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 24,
+      "title": "Prediction correctness by agent over time",
+      "type": "timeseries",
+      "description": "agent_drift_prediction_correct per agent - dips to 0 mark a sample where the detector disagreed with ground truth (a missed drift episode, a false alarm, or detection lag right at a transition).",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 47
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "agent_drift_prediction_correct{agent_id=~\"$agent_id\"}",
+          "legendFormat": "{{agent_id}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 1
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 25,
+      "title": "Category correctness by agent over time (confirmed drift only)",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 55
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "agent_drift_category_correct{agent_id=~\"$agent_id\"}",
+          "legendFormat": "{{agent_id}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 1
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 30,
+      "title": "Mitigation",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 63
+      }
+    },
+    {
+      "id": 31,
+      "title": "Escalation tier by agent + category",
+      "type": "state-timeline",
+      "description": "agent_mitigation_tier (0 = no active mitigation; rises with each confirmed-drift action for that category, drops back to 0 on auto-rollback after sustained recovery). A category stuck at a high tier for a long time is exactly the 'needs manual intervention' case the critical alert fires for.",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 64
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "agent_mitigation_tier{agent_id=~\"$agent_id\"}",
+          "legendFormat": "{{agent_id}} / {{category}}"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "title": "Mitigation actions taken (rate)",
+      "type": "timeseries",
+      "description": "rate(agent_mitigation_actions_total) - a spike here means the enforcer is actively taking action (throttle/restart/quarantine/isolate_network/flag_for_review), not just detecting.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 72
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(agent_mitigation_actions_total{agent_id=~\"$agent_id\"}[5m])) by (category, action)",
+          "legendFormat": "{{category}} / {{action}}"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "title": "Mitigation alerts by severity (rate)",
+      "type": "timeseries",
+      "description": "rate(agent_mitigation_alerts_total) by severity. 'critical' specifically means an agent is stuck at the top of its category's escalation ladder and still drifting - that's the signal worth paging on.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 72
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(agent_mitigation_alerts_total{agent_id=~\"$agent_id\"}[5m])) by (severity)",
+          "legendFormat": "{{severity}}"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "title": "Identity & Network Isolation",
+      "type": "row",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 72
+      },
+      "panels": []
+    },
+    {
+      "id": 41,
+      "title": "Pods holding a verified SVID",
+      "type": "stat",
+      "description": "Pods whose last SPIFFE workload-API fetch returned a real, verified X.509-SVID (agent_identity_verified).",
+      "gridPos": {
+        "h": 4,
+        "w": 8,
+        "x": 0,
+        "y": 73
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "sum(agent_identity_verified)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 42,
+      "title": "Identities revoked by enforcer",
+      "type": "stat",
+      "description": "Pods currently carrying the identity-revoked=true marker (SPIRE registration removed).",
+      "gridPos": {
+        "h": 4,
+        "w": 8,
+        "x": 8,
+        "y": 73
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "sum(agent_identity_revoked{agent_id=~\"$agent_id\"})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 43,
+      "title": "Pods network-isolated",
+      "type": "stat",
+      "description": "Pods with the egress fence / deny-egress NetworkPolicy active.",
+      "gridPos": {
+        "h": 4,
+        "w": 8,
+        "x": 16,
+        "y": 73
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "sum(agent_network_isolated{agent_id=~\"$agent_id\"})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 44,
+      "title": "Verified SVID (1) vs none (0) by agent",
+      "type": "state-timeline",
+      "description": "Drops to 0 shortly after an identity revocation and returns to 1 after rollback.",
+      "gridPos": {
+        "h": 7,
+        "w": 24,
+        "x": 0,
+        "y": 77
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "agent_identity_verified{agent_id=~\"$agent_id\"}",
+          "legendFormat": "{{agent_id}}"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "title": "Identity revoked by enforcer (1 = revoked)",
+      "type": "state-timeline",
+      "description": "Set by the enforcer when isolate_network revokes identity; cleared on rollback.",
+      "gridPos": {
+        "h": 7,
+        "w": 24,
+        "x": 0,
+        "y": 84
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "agent_identity_revoked{agent_id=~\"$agent_id\"}",
+          "legendFormat": "{{agent_id}}"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "title": "Network isolated by enforcer (1 = egress blocked)",
+      "type": "state-timeline",
+      "description": "Set while the iptables fence / NetworkPolicy is active for the pod.",
+      "gridPos": {
+        "h": 7,
+        "w": 24,
+        "x": 0,
+        "y": 91
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "agent_network_isolated{agent_id=~\"$agent_id\"}",
+          "legendFormat": "{{agent_id}}"
+        }
+      ]
+    }
+  ]
+}

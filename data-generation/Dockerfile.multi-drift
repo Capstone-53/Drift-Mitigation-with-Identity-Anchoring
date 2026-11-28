@@ -1,5 +1,11 @@
 FROM python:3.11-slim
 
+# Without this, Python block-buffers stdout whenever it isn't a TTY
+# (always true in a container) - print() output (including the
+# STRESS:/MITIGATION-adjacent lines) can sit unflushed for a long
+# time, making `kubectl logs -f` look empty/stuck.
+ENV PYTHONUNBUFFERED=1
+
 # Install system dependencies
 RUN apt-get update && apt-get install -y \
     gcc \
@@ -8,13 +14,20 @@ RUN apt-get update && apt-get install -y \
 # Install Python dependencies
 RUN pip install --no-cache-dir \
     kubernetes==28.1.0 \
-    psutil==5.9.6
+    psutil==5.9.6 \
+    prometheus_client==0.20.0
+
+EXPOSE 8000
 
 # Create working directory
 WORKDIR /app
 
-# Copy agent code
+# Copy agent code (stress_test_agent.py subclasses MultiTypeDriftAgent
+# from multi_drift_agent.py, so both need to be present in the image;
+# which one actually runs is chosen by the Deployment's `command:` -
+# see k8s-stress-test-agents.yaml)
 COPY multi_drift_agent.py /app/
+COPY stress_test_agent.py /app/
 
 # Create data directory
 RUN mkdir -p /data

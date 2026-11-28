@@ -1,0 +1,13 @@
+timestamp,agent_id,anomaly_score,is_drift,confirmed,predicted_category,ground_truth_drift_active,ground_truth_drift_type,verdict_match,category_match
+2026-10-21T17:36:26.710117,mitigation-test-performance-fb589bd56-p7zmm,-0.049191,1,0,performance,1,performance,0,
+2026-10-21T17:36:40.172611,mitigation-test-performance-fb589bd56-p7zmm,-0.071533,1,1,performance,1,performance,1,1
+2026-10-21T17:36:52.220237,mitigation-test-performance-fb589bd56-p7zmm,-0.088631,1,1,performance,1,performance,1,1
+2026-10-21T17:37:03.984664,mitigation-test-performance-fb589bd56-p7zmm,-0.022825,1,1,performance,1,performance,1,1
+2026-10-21T17:36:26.710117,mitigation-test-performance-fb589bd56-p7zmm,-0.049191,1,0,performance,1,performance,0,
+2026-10-21T17:36:40.172611,mitigation-test-performance-fb589bd56-p7zmm,-0.071533,1,1,performance,1,performance,1,1
+2026-10-21T17:36:52.220237,mitigation-test-performance-fb589bd56-p7zmm,-0.088631,1,1,performance,1,performance,1,1
+2026-10-21T17:37:03.984664,mitigation-test-performance-fb589bd56-p7zmm,-0.022825,1,1,performance,1,performance,1,1
+2026-10-21T17:36:26.710117,mitigation-test-performance-fb589bd56-p7zmm,-0.049191,1,0,performance,1,performance,0,
+2026-10-21T17:36:40.172611,mitigation-test-performance-fb589bd56-p7zmm,-0.071533,1,1,performance,1,performance,1,1
+2026-10-21T17:36:52.220237,mitigation-test-performance-fb589bd56-p7zmm,-0.088631,1,1,performance,1,performance,1,1
+2026-10-21T17:37:03.984664,mitigation-test-performance-fb589bd56-p7zmm,-0.022825,1,1,performance,1,performance,1,1

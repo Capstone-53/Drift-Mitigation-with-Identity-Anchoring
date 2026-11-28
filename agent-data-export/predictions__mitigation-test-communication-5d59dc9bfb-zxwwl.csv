@@ -1,0 +1,9 @@
+timestamp,agent_id,anomaly_score,is_drift,confirmed,predicted_category,ground_truth_drift_active,ground_truth_drift_type,verdict_match,category_match
+2026-10-19T04:09:25.732827,mitigation-test-communication-5d59dc9bfb-zxwwl,0.012407,1,0,communication,1,communication,0,
+2026-10-19T04:09:36.429294,mitigation-test-communication-5d59dc9bfb-zxwwl,0.017648,1,1,communication,1,communication,1,1
+2026-10-19T04:09:25.732827,mitigation-test-communication-5d59dc9bfb-zxwwl,0.012407,1,0,communication,1,communication,0,
+2026-10-19T04:09:36.429294,mitigation-test-communication-5d59dc9bfb-zxwwl,0.017648,1,1,communication,1,communication,1,1
+2026-10-19T04:09:25.732827,mitigation-test-communication-5d59dc9bfb-zxwwl,0.012407,1,0,communication,1,communication,0,
+2026-10-19T04:09:36.429294,mitigation-test-communication-5d59dc9bfb-zxwwl,0.017648,1,1,communication,1,communication,1,1
+2026-10-19T04:09:25.732827,mitigation-test-communication-5d59dc9bfb-zxwwl,0.012407,1,0,communication,1,communication,0,
+2026-10-19T04:09:36.429294,mitigation-test-communication-5d59dc9bfb-zxwwl,0.017648,1,1,communication,1,communication,1,1

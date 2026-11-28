@@ -1,0 +1,211 @@
+{
+  "window": {
+    "since": null,
+    "until": null
+  },
+  "data_quality": {
+    "raw_rows": 67733,
+    "duplicates_dropped": 7090,
+    "outside_time_window": 0,
+    "rows_kept": 60643
+  },
+  "per_category": {
+    "performance": {
+      "runs": 6,
+      "runs_with_onset": 6,
+      "episodes": 60,
+      "runs_detected": 60,
+      "runs_undetected": 0,
+      "runs_gap_detected": 0,
+      "positive_rows": 8494,
+      "confirmed_tp": 8423,
+      "recall": 99.2,
+      "recall_ci": [
+        0.989470423488586,
+        0.9933673832316523
+      ],
+      "steady_recall": 99.8,
+      "steady_ci": [
+        0.9962870330092245,
+        0.9984421765491783
+      ],
+      "steady_pos": 8314,
+      "steady_tp": 8294,
+      "single_sample_recall": 100.0,
+      "category_accuracy": 99.6,
+      "cat_ci": [
+        0.994780775701567,
+        0.9974059054863171
+      ],
+      "cat_ok": 8392,
+      "cat_total": 8423,
+      "ambiguous_rate": 0.4,
+      "latency_s_median": 13.735323000000001,
+      "latency_s_p90": 15.765883,
+      "latency_samples_median": 2.0,
+      "latency_samples_max": 2,
+      "pre_onset_rows": 329,
+      "pre_onset_fp": 272
+    },
+    "resource": {
+      "runs": 6,
+      "runs_with_onset": 6,
+      "episodes": 60,
+      "runs_detected": 60,
+      "runs_undetected": 0,
+      "runs_gap_detected": 0,
+      "positive_rows": 10695,
+      "confirmed_tp": 10624,
+      "recall": 99.3,
+      "recall_ci": [
+        0.9916352780035619,
+        0.9947331901491024
+      ],
+      "steady_recall": 99.8,
+      "steady_ci": [
+        0.9970637423414161,
+        0.9987683462414179
+      ],
+      "steady_pos": 10515,
+      "steady_tp": 10495,
+      "single_sample_recall": 100.0,
+      "category_accuracy": 99.9,
+      "cat_ci": [
+        0.9983906222361142,
+        0.9995542473976221
+      ],
+      "cat_ok": 10615,
+      "cat_total": 10624,
+      "ambiguous_rate": 0.1,
+      "latency_s_median": 10.8543725,
+      "latency_s_p90": 11.892878,
+      "latency_samples_median": 2.0,
+      "latency_samples_max": 2,
+      "pre_onset_rows": 334,
+      "pre_onset_fp": 120
+    },
+    "communication": {
+      "runs": 6,
+      "runs_with_onset": 6,
+      "episodes": 60,
+      "runs_detected": 60,
+      "runs_undetected": 0,
+      "runs_gap_detected": 0,
+      "positive_rows": 10605,
+      "confirmed_tp": 9937,
+      "recall": 93.7,
+      "recall_ci": [
+        0.9322268528088524,
+        0.9414783404141287
+      ],
+      "steady_recall": 94.2,
+      "steady_ci": [
+        0.9371145419681127,
+        0.9461091518312063
+      ],
+      "steady_pos": 10425,
+      "steady_tp": 9818,
+      "single_sample_recall": 96.0,
+      "category_accuracy": 92.7,
+      "cat_ci": [
+        0.9216563024058824,
+        0.931893159643689
+      ],
+      "cat_ok": 9211,
+      "cat_total": 9937,
+      "ambiguous_rate": 2.2,
+      "latency_s_median": 11.072033999999999,
+      "latency_s_p90": 13.546824,
+      "latency_samples_median": 2.0,
+      "latency_samples_max": 60,
+      "pre_onset_rows": 331,
+      "pre_onset_fp": 98
+    },
+    "operational": {
+      "runs": 6,
+      "runs_with_onset": 6,
+      "episodes": 60,
+      "runs_detected": 58,
+      "runs_undetected": 2,
+      "runs_gap_detected": 0,
+      "positive_rows": 10508,
+      "confirmed_tp": 8481,
+      "recall": 80.7,
+      "recall_ci": [
+        0.7994432367552058,
+        0.8145310073011354
+      ],
+      "steady_recall": 81.1,
+      "steady_ci": [
+        0.8038247217776705,
+        0.818910338349461
+      ],
+      "steady_pos": 10328,
+      "steady_tp": 8381,
+      "single_sample_recall": 83.1,
+      "category_accuracy": 90.5,
+      "cat_ci": [
+        0.898416542177435,
+        0.9109091145325265
+      ],
+      "cat_ok": 7674,
+      "cat_total": 8481,
+      "ambiguous_rate": 2.5,
+      "latency_s_median": 11.224967,
+      "latency_s_p90": 371.616201,
+      "latency_samples_median": 2.0,
+      "latency_samples_max": 100,
+      "pre_onset_rows": 326,
+      "pre_onset_fp": 87
+    }
+  },
+  "overall": {
+    "positive_rows": 40302,
+    "confirmed_tp": 37465,
+    "recall": 93.0,
+    "recall_ci": [
+      0.927067789715371,
+      0.9320632599139214
+    ],
+    "category_accuracy": 95.8,
+    "cat_ci": [
+      0.9559358854339789,
+      0.9599984892225356
+    ]
+  },
+  "false_positives": {
+    "normal_agents": {
+      "runs": 9,
+      "rows": 16371,
+      "confirmed_fp": 1164,
+      "flagged": 1519
+    },
+    "pre_onset": {
+      "rows": 1320,
+      "confirmed_fp": 577,
+      "flagged": 613
+    },
+    "pooled": {
+      "rows": 17691,
+      "confirmed_fp": 1741,
+      "flagged": 2132
+    }
+  },
+  "warnings": [
+    "no --since given: rows from older agent/baseline versions may be included."
+  ],
+  "confusion": {
+    "performance->performance": 8392,
+    "performance->ambiguous": 31,
+    "resource->resource": 10615,
+    "resource->ambiguous": 9,
+    "communication->resource": 506,
+    "communication->ambiguous": 220,
+    "communication->communication": 9211,
+    "operational->resource": 583,
+    "operational->ambiguous": 216,
+    "operational->operational": 7674,
+    "operational->communication": 6,
+    "operational->performance": 2
+  }
+}

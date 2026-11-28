@@ -1,0 +1,8 @@
+timestamp,agent_id,drift_type,drift_active,pod_count,cpu_percent,memory_usage_mib,memory_percent,network_tx_bytes,network_rx_bytes,disk_read_bytes,disk_write_bytes,open_file_descriptors,task_count,request_rate_per_min,error_count,error_rate,state_transitions,avg_task_execution_ms,current_state
+2026-10-20T17:48:53.878823,mitigation-test-communication-5d59dc9bfb-br25z,communication,0,34,0.0,75.04,0.98,0,0,0,0,5,6,36.0,1,0.1667,0,91.75,IDLE
+2026-10-20T17:49:04.584122,mitigation-test-communication-5d59dc9bfb-br25z,communication,1,34,0.0,79.26,1.03,17806639,4901116,1667072,2740224,6,12,36.0,3,0.25,0,62.47,IDLE
+2026-10-20T17:49:15.460464,mitigation-test-communication-5d59dc9bfb-br25z,communication,1,34,0.0,79.96,1.04,21559946,2869063,1118208,3551232,6,18,36.0,3,0.1667,0,101.7,IDLE
+2026-10-20T17:49:27.709346,mitigation-test-communication-5d59dc9bfb-br25z,communication,1,32,0.0,79.96,1.04,19391146,5912063,1413120,6713344,6,24,36.0,3,0.125,0,107.99,IDLE
+2026-10-20T17:49:38.698609,mitigation-test-communication-5d59dc9bfb-br25z,communication,1,32,10.0,79.96,1.04,46166165,3710604,606208,2686976,6,30,36.0,3,0.1,0,127.0,IDLE
+2026-10-20T17:49:49.543064,mitigation-test-communication-5d59dc9bfb-br25z,communication,1,32,0.0,79.96,1.04,39513961,5547353,495616,2678784,6,36,36.0,3,0.0833,0,103.79,IDLE
+2026-10-20T17:50:01.685301,mitigation-test-communication-5d59dc9bfb-br25z,communication,1,32,0.0,79.96,1.04,15274832,7198213,245760,2998272,6,42,36.0,3,0.0714,0,101.92,IDLE

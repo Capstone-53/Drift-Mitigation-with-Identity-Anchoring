@@ -14,11 +14,15 @@ spec:
     metadata:
       labels:
         app: normal-agent
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: "/metrics"
     spec:
       serviceAccountName: normal-agent-sa
       containers:
         - name: agent
-          image: normal-agent:v1
+          image: normal-agent:v2
           imagePullPolicy: Never
           volumeMounts:
             - name: spiffe-workload-api

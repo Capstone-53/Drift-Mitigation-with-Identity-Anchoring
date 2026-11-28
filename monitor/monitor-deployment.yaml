@@ -13,21 +13,41 @@ spec:
     metadata:
       labels:
         app: drift-monitor
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8001"
+        prometheus.io/path: "/metrics"
     spec:
       serviceAccountName: drift-monitor-sa
-      # Train (or retrain) the baseline from whatever normal-agent data
-      # exists on the shared volume before the monitor starts watching.
+      # Train the baseline ONLY if it doesn't already exist on the
+      # persistent model volume. Model artifacts now live on a hostPath
+      # (not emptyDir), so once training has happened once, every
+      # future pod restart/reschedule reuses the same baseline instead
+      # of silently retraining from scratch every time. To force a
+      # deliberate retrain (e.g. after collecting more/better normal
+      # data), delete the files under the hostPath below, or bump
+      # FORCE_RETRAIN.
       initContainers:
         - name: train-baseline
-          image: drift-monitor:latest
+          image: drift-monitor:v4
           imagePullPolicy: Never
+          env:
+            - name: FORCE_RETRAIN
+              value: "false"
           command:
-            - python3
-            - /app/detection/train_baseline.py
-            - --data
-            - /data/multi_drift_dataset.csv
-            - --out
-            - /app/models
+            - sh
+            - -c
+            - |
+              if [ "$FORCE_RETRAIN" = "true" ] || [ ! -f /app/models/isolation_forest.pkl ]; then
+                echo "[init] training baseline model...";
+                # --data is now a DIRECTORY: each agent writes its own
+                # multi_drift_dataset__<agent_id>.csv (see
+                # multi_drift_agent.py) instead of every pod sharing one
+                # file, so train_baseline.py reads and merges all of them.
+                python3 /app/detection/train_baseline.py --data /data --out /app/models;
+              else
+                echo "[init] baseline model already present in /app/models - skipping training";
+              fi
           volumeMounts:
             - name: data-volume
               mountPath: /data
@@ -35,17 +55,59 @@ spec:
               mountPath: /app/models
       containers:
         - name: monitor
-          image: drift-monitor:latest
+          image: drift-monitor:v4
           imagePullPolicy: Never
+          ports:
+            - containerPort: 8001
+              name: metrics
           env:
-            - name: DATA_FILE
-              value: "/data/multi_drift_dataset.csv"
+            - name: DATA_DIR
+              value: "/data"
+            - name: DATA_GLOB
+              value: "multi_drift_dataset__*.csv"
             - name: MODEL_DIR
               value: "/app/models"
             - name: POLL_SECONDS
               value: "5"
+            - name: METRICS_PORT
+              value: "8001"
             - name: DRY_RUN
-              value: "true"  # first run: log what mitigation WOULD do, without touching pods
+              value: "true"  # mitigation's full decision logic (ladder/cooldown/rollback/logging)
+                              # still runs - just with every cluster-mutating call skipped.
+                              # See mitigation/enforcer.py's docstring.
+            - name: MITIGATION_COOLDOWN_SECONDS
+              value: "120"  # min gap between actions against the same pod
+            - name: RECOVERY_CONFIRM_SAMPLES
+              value: "3"  # consecutive confirmed-normal samples before auto-rollback fires
+            - name: MITIGATION_THROTTLE_FACTOR
+              value: "0.35"  # how much performance-drift severity survives the "throttle" action
+            - name: MITIGATION_LIVE_ALLOWLIST
+              value: ""  # canary scope for DRY_RUN=false. Empty = every pod is acted on for real.
+                         # Comma-separated pod-name PREFIXES otherwise; all other pods stay in per-pod
+                         # dry-run. First live test: "mitigation-test-"  (test_mitigation_live.sh)
+                         # Identity test: "mitigation-test-,normal-agent-"  (test_identity_live.sh;
+                         # note "normal-agent-" does NOT match the monitored "normal-agents-*" pods)
+            - name: IDENTITY_REVOKE_LABEL
+              value: "identity-revoked"  # MARKER label. identity/enable-revocation.sh patches the ClusterSPIFFEID
+                                         # so pods labelled identity-revoked=true get no SPIFFE registration.
+                                         # isolate_network adds the label, rollback removes it. Empty = off.
+            - name: NETWORK_ENFORCEMENT
+              value: "both"  # policy | fence | both. kind's kindnet ignores NetworkPolicy, so "fence"
+                             # (iptables via an ephemeral container) is what actually blocks traffic here.
+            - name: FENCE_IMAGE
+              value: "drift-monitor:v4"  # image run as the fence ephemeral container (needs iptables)
+            - name: REPLAY_BACKLOG
+              value: "false"  # true = replay every CSV from the top on start (hours on a long-running cluster)
+            - name: TAIL_ROWS
+              value: "16"     # rows per file to read at start when REPLAY_BACKLOG=false
+            - name: MITIGATION_MAX_ROW_AGE_SECONDS
+              value: "120"  # rows older than this are scored/logged but never acted on - the monitor
+                            # replays every CSV from the top on startup, and a restart must not
+                            # trigger mitigation against hours-old data
+            # - name: ALERT_WEBHOOK_URL       # optional, e.g. a Slack incoming webhook
+            #   value: "https://hooks.slack.com/services/..."
+            # - name: REVOKE_WEBHOOK_URL      # optional, identity-layer hook for communication drift
+            #   value: "http://identity-service.default.svc/revoke"
           resources:
             requests:
               memory: "256Mi"
@@ -64,5 +126,7 @@ spec:
             path: /mnt/agent-data
             type: DirectoryOrCreate
         - name: model-volume
-          emptyDir: {}
+          hostPath:
+            path: /mnt/agent-models
+            type: DirectoryOrCreate
       restartPolicy: Always

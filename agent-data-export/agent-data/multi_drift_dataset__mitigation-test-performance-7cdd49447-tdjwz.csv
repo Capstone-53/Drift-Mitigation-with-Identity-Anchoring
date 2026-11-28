@@ -1,0 +1,12 @@
+timestamp,agent_id,drift_type,drift_active,pod_count,cpu_percent,memory_usage_mib,memory_percent,network_tx_bytes,network_rx_bytes,disk_read_bytes,disk_write_bytes,open_file_descriptors,task_count,request_rate_per_min,error_count,error_rate,state_transitions,avg_task_execution_ms,current_state
+2026-10-25T16:19:10.844297,mitigation-test-performance-7cdd49447-tdjwz,performance,0,32,0.0,74.41,0.97,0,0,0,0,5,6,36.0,0,0.0,0,126.83,IDLE
+2026-10-25T16:19:23.238960,mitigation-test-performance-7cdd49447-tdjwz,performance,0,32,0.0,79.2,1.03,6297,277080,843776,4984832,6,12,36.0,1,0.0833,0,128.59,IDLE
+2026-10-25T16:19:34.164882,mitigation-test-performance-7cdd49447-tdjwz,performance,0,32,0.0,79.2,1.03,4842,275083,724992,3477504,6,18,36.0,2,0.1111,0,110.46,IDLE
+2026-10-25T16:19:44.934037,mitigation-test-performance-7cdd49447-tdjwz,performance,0,32,0.0,79.2,1.03,5046,275215,925696,2588672,6,24,36.0,2,0.0833,0,78.13,IDLE
+2026-10-25T16:19:59.554667,mitigation-test-performance-7cdd49447-tdjwz,performance,1,32,0.0,79.2,1.03,6757,275779,19046400,3837952,6,30,36.0,4,0.1333,0,527.82,IDLE
+2026-10-25T16:20:13.435644,mitigation-test-performance-7cdd49447-tdjwz,performance,1,32,0.0,79.2,1.03,4716,274885,5472256,5197824,6,36,36.0,7,0.1944,0,594.0,IDLE
+2026-10-25T16:20:28.213268,mitigation-test-performance-7cdd49447-tdjwz,performance,1,32,0.0,79.2,1.03,4914,275017,1642496,3620864,6,42,36.0,9,0.2143,0,565.57,IDLE
+2026-10-25T16:20:40.073079,mitigation-test-performance-7cdd49447-tdjwz,performance,1,32,0.0,79.2,1.03,4853,275017,737280,4050944,6,48,36.0,10,0.2083,0,258.77,IDLE
+2026-10-25T16:20:51.613638,mitigation-test-performance-7cdd49447-tdjwz,performance,1,32,0.0,79.2,1.03,6897,275911,8003584,2805760,6,54,36.0,13,0.2407,0,216.0,IDLE
+2026-10-25T16:21:04.414602,mitigation-test-performance-7cdd49447-tdjwz,performance,1,32,0.0,79.2,1.03,4847,275017,1945600,3821568,6,60,36.0,13,0.2167,0,232.5,IDLE
+2026-10-25T16:21:16.388774,mitigation-test-performance-7cdd49447-tdjwz,performance,1,32,0.0,79.2,1.03,4785,275158,573440,7421952,6,66,36.0,15,0.2273,0,289.9,IDLE

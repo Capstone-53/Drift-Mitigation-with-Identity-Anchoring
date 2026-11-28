@@ -7,6 +7,17 @@ import random
 from datetime import datetime
 from collections import defaultdict
 
+# Prometheus gauges for the identity agent (fail-soft: the agent works without them)
+try:
+    from prometheus_client import Gauge, start_http_server
+    _G_VERIFIED = Gauge("agent_identity_verified",
+                        "1 if this pod currently holds a verified SPIFFE X.509-SVID", ["agent_id"])
+    _G_EXPIRY = Gauge("agent_identity_svid_expiry_seconds",
+                      "Seconds until the held SVID expires (0 when none)", ["agent_id"])
+except Exception:  # pragma: no cover
+    _G_VERIFIED = _G_EXPIRY = None
+AGENT_ID = os.getenv("HOSTNAME", "normal-agent")
+
 WINDOW_SECONDS = 10
 OUTPUT_FILE = "/data/dataset.json"
 
@@ -36,11 +47,26 @@ def simulate_work():
         return 0
 
 
-def collect_k8s_metrics():
-    try:
+_k8s_v1 = None
+
+
+def _get_k8s_client():
+    """Build the CoreV1Api client once and reuse it. Building it fresh
+    every call (as this used to do, inside the main loop) opens a new
+    underlying connection pool each time and never closes the old one -
+    a slow fd/socket leak that eventually exhausts the pod's open-file
+    limit on a long-running agent."""
+    global _k8s_v1
+    if _k8s_v1 is None:
         from kubernetes import client, config
         config.load_incluster_config()
-        v1 = client.CoreV1Api()
+        _k8s_v1 = client.CoreV1Api()
+    return _k8s_v1
+
+
+def collect_k8s_metrics():
+    try:
+        v1 = _get_k8s_client()
         pods = v1.list_pod_for_all_namespaces()
         namespaces = v1.list_namespace()
         return {
@@ -123,14 +149,31 @@ def main():
     os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
     from spiffe_client import fetch_and_verify_svid
     print("[INIT] Connecting to SPIRE workload API...", flush=True)
+    if _G_VERIFIED is not None:
+        try:
+            start_http_server(8000)
+            print("[INIT] Prometheus metrics on :8000/metrics", flush=True)
+        except OSError as e:
+            print(f"[INIT] metrics server not started: {e}", flush=True)
 
     while True:
         start = time.time()
         identity = fetch_and_verify_svid()
         print(f"[IDENTITY] verified={identity['verified']} "
               f"source={identity['source']} "
-              f"id={identity['spiffe_id'] or 'none'}",
+              f"id={identity['spiffe_id'] or 'none'}"
+              + (f" err={identity['error']}" if identity.get("error") else ""),
               flush=True)
+        if _G_VERIFIED is not None:
+            real = bool(identity["verified"]) and identity["source"] == "grpc-verified"
+            _G_VERIFIED.labels(agent_id=AGENT_ID).set(1 if real else 0)
+            left = 0.0
+            if real and identity.get("cert_expiry"):
+                try:
+                    left = max(0.0, datetime.fromisoformat(identity["cert_expiry"]).timestamp() - time.time())
+                except Exception:
+                    pass
+            _G_EXPIRY.labels(agent_id=AGENT_ID).set(left)
 
         action = pick_action()
         simulate_work()

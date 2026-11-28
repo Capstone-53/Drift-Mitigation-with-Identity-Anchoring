@@ -1,0 +1,88 @@
+{
+  "_feature_schema_fingerprint": "83ff11abc4bdda30",
+  "_trained_on_agents": [
+    "normal-agents-6bbf6fd58f-dbtzr",
+    "normal-agents-6bbf6fd58f-pjnt9",
+    "normal-agents-6bbf6fd58f-vwtps",
+    "normal-agents-8479485dd8-6tr77",
+    "normal-agents-8479485dd8-khcpz",
+    "normal-agents-8479485dd8-rt7fv"
+  ],
+  "_trained_on_rows": 2358,
+  "_floored_features": [
+    "memory_usage_mib",
+    "open_file_descriptors",
+    "request_rate_per_min",
+    "error_rate",
+    "state_transitions",
+    "error_rate_rolling_mean",
+    "avg_task_execution_ms_rolling_mean",
+    "error_rate_delta"
+  ],
+  "features": {
+    "cpu_percent": {
+      "mean": 0.34312977099236636,
+      "std": 1.8193013439521375
+    },
+    "memory_usage_mib": {
+      "mean": 78.24130619168787,
+      "std": 3.912065309584394
+    },
+    "network_tx_bytes": {
+      "mean": 4642.735368956743,
+      "std": 693.4136657287881
+    },
+    "network_rx_bytes": {
+      "mean": 202636.66624257845,
+      "std": 14832.46251396917
+    },
+    "disk_write_bytes": {
+      "mean": 5465512.712468194,
+      "std": 19564294.229311083
+    },
+    "open_file_descriptors": {
+      "mean": 5.994910941475827,
+      "std": 0.29974554707379136
+    },
+    "request_rate_per_min": {
+      "mean": 36.0,
+      "std": 1.8
+    },
+    "error_rate": {
+      "mean": 0.05055941475826972,
+      "std": 0.05
+    },
+    "state_transitions": {
+      "mean": 0.0,
+      "std": 0.05
+    },
+    "avg_task_execution_ms": {
+      "mean": 99.9113358778626,
+      "std": 11.821629740656926
+    },
+    "error_rate_rolling_mean": {
+      "mean": 0.050385630477806045,
+      "std": 0.05
+    },
+    "cpu_percent_rolling_mean": {
+      "mean": 0.3404156064461408,
+      "std": 0.7352027389130218
+    },
+    "avg_task_execution_ms_rolling_mean": {
+      "mean": 99.89261662425785,
+      "std": 4.994630831212893
+    },
+    "error_rate_delta": {
+      "mean": 6.904156064461405e-05,
+      "std": 0.05
+    },
+    "cpu_percent_delta": {
+      "mean": 0.0,
+      "std": 2.618241936814598
+    },
+    "avg_task_execution_ms_delta": {
+      "mean": 0.0034096692111959433,
+      "std": 16.465099148978457
+    }
+  }
+}

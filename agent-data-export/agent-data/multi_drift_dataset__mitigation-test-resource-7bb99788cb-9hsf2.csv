@@ -1,0 +1,11 @@
+timestamp,agent_id,drift_type,drift_active,pod_count,cpu_percent,memory_usage_mib,memory_percent,network_tx_bytes,network_rx_bytes,disk_read_bytes,disk_write_bytes,open_file_descriptors,task_count,request_rate_per_min,error_count,error_rate,state_transitions,avg_task_execution_ms,current_state
+2026-10-18T14:33:43.657821,mitigation-test-resource-7bb99788cb-9hsf2,resource,0,29,10.0,74.69,0.97,0,0,0,0,5,6,36.0,0,0.0,0,88.19,IDLE
+2026-10-18T14:33:56.241291,mitigation-test-resource-7bb99788cb-9hsf2,resource,1,29,0.0,184.31,1.02,6297,214939,163840,14236260,19,12,36.0,0,0.0,0,108.83,IDLE
+2026-10-18T14:34:07.037886,mitigation-test-resource-7bb99788cb-9hsf2,resource,1,29,0.0,292.72,1.03,4571,212546,20480,12733379,27,18,36.0,0,0.0,0,95.4,IDLE
+2026-10-18T14:34:17.844416,mitigation-test-resource-7bb99788cb-9hsf2,resource,1,28,0.0,233.03,1.03,4575,212480,286720,17148019,26,24,36.0,0,0.0,0,94.05,IDLE
+2026-10-18T14:34:30.493846,mitigation-test-resource-7bb99788cb-9hsf2,resource,1,28,62.89,240.27,1.03,4510,206509,0,15352186,35,30,36.0,0,0.0,0,107.9,IDLE
+2026-10-18T14:34:41.202969,mitigation-test-resource-7bb99788cb-9hsf2,resource,1,28,0.0,249.68,1.03,4579,206575,155648,13712076,25,36,36.0,1,0.0278,0,82.55,IDLE
+2026-10-18T14:34:52.004014,mitigation-test-resource-7bb99788cb-9hsf2,resource,1,28,0.0,280.77,1.03,4648,206575,221184,16317505,28,42,36.0,1,0.0238,0,99.27,IDLE
+2026-10-18T14:35:04.561161,mitigation-test-resource-7bb99788cb-9hsf2,resource,1,30,0.0,163.18,1.03,4578,206575,835584,20097946,24,48,36.0,2,0.0417,0,74.85,IDLE
+2026-10-18T14:35:15.392512,mitigation-test-resource-7bb99788cb-9hsf2,resource,1,30,69.27,178.55,1.03,4581,218374,790528,15489620,27,54,36.0,2,0.037,0,102.44,IDLE
+2026-10-18T14:35:26.090100,mitigation-test-resource-7bb99788cb-9hsf2,resource,1,30,0.0,210.71,1.03,4588,218520,622592,17427494,27,60,36.0,3,0.05,0,78.96,IDLE

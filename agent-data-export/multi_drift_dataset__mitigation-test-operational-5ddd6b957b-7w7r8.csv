@@ -1,0 +1,11 @@
+timestamp,agent_id,drift_type,drift_active,pod_count,cpu_percent,memory_usage_mib,memory_percent,network_tx_bytes,network_rx_bytes,disk_read_bytes,disk_write_bytes,open_file_descriptors,task_count,request_rate_per_min,error_count,error_rate,state_transitions,avg_task_execution_ms,current_state
+2026-10-19T17:03:21.775729,mitigation-test-operational-5ddd6b957b-7w7r8,operational,0,29,0.0,74.8,0.98,0,0,0,0,5,6,36.0,0,0.0,0,99.91,IDLE
+2026-10-19T17:03:33.153882,mitigation-test-operational-5ddd6b957b-7w7r8,operational,1,29,0.0,78.74,1.03,6409,232172,208896,3756032,6,18,72.0,1,0.0556,12,101.7,PROCESSING
+2026-10-19T17:03:43.498320,mitigation-test-operational-5ddd6b957b-7w7r8,operational,1,29,0.0,79.02,1.03,4716,229887,331776,3129344,6,20,12.0,1,0.05,2,75.59,WAITING
+2026-10-19T17:03:54.786846,mitigation-test-operational-5ddd6b957b-7w7r8,operational,1,28,10.0,79.02,1.03,4713,229887,15708160,4587520,6,32,72.0,2,0.0625,11,89.39,SUSPENDED
+2026-10-19T17:04:05.784903,mitigation-test-operational-5ddd6b957b-7w7r8,operational,1,28,0.0,79.02,1.03,4657,221481,163840,2895872,6,39,42.0,2,0.0513,7,118.31,SUSPENDED
+2026-10-19T17:04:17.218026,mitigation-test-operational-5ddd6b957b-7w7r8,operational,1,28,0.0,79.02,1.03,4650,221481,69632,3088384,6,50,66.0,2,0.04,9,114.84,WAITING
+2026-10-19T17:04:27.799029,mitigation-test-operational-5ddd6b957b-7w7r8,operational,1,28,0.0,79.02,1.03,4647,221547,385024,3215360,6,54,24.0,2,0.037,4,100.43,WAITING
+2026-10-19T17:04:38.433360,mitigation-test-operational-5ddd6b957b-7w7r8,operational,1,28,0.0,79.02,1.03,4644,221481,57344,3182592,6,58,24.0,2,0.0345,4,118.1,IDLE
+2026-10-19T17:04:49.448313,mitigation-test-operational-5ddd6b957b-7w7r8,operational,1,28,0.0,79.02,1.03,4650,221828,241664,2682880,6,65,42.0,3,0.0462,7,116.78,SUSPENDED
+2026-10-19T17:05:00.083286,mitigation-test-operational-5ddd6b957b-7w7r8,operational,1,28,0.0,79.02,1.03,4647,221762,110592,2437120,6,69,24.0,3,0.0435,1,107.68,SUSPENDED

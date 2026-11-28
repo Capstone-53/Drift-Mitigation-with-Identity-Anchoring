@@ -1,0 +1,17 @@
+timestamp,agent_id,drift_type,drift_active,pod_count,cpu_percent,memory_usage_mib,memory_percent,network_tx_bytes,network_rx_bytes,disk_read_bytes,disk_write_bytes,open_file_descriptors,task_count,request_rate_per_min,error_count,error_rate,state_transitions,avg_task_execution_ms,current_state
+2026-10-17T19:22:24.648877,mitigation-test-operational-7b45954b67-ft85n,operational,0,29,0.0,74.57,0.97,0,0,0,0,5,6,36.0,0,0.0,0,115.62,IDLE
+2026-10-17T19:22:35.752619,mitigation-test-operational-7b45954b67-ft85n,operational,1,29,0.0,78.51,1.02,6309,211611,204800,4694016,6,14,48.0,0,0.0,8,117.73,IDLE
+2026-10-17T19:22:46.714252,mitigation-test-operational-7b45954b67-ft85n,operational,1,29,0.0,79.07,1.03,4647,209434,462848,2932736,6,23,54.0,0,0.0,7,87.27,PROCESSING
+2026-10-17T19:22:58.534623,mitigation-test-operational-7b45954b67-ft85n,operational,1,28,0.0,79.07,1.03,6689,210262,167936,5152768,6,35,72.0,2,0.0571,12,94.03,IDLE
+2026-10-17T19:23:09.144571,mitigation-test-operational-7b45954b67-ft85n,operational,1,28,0.0,79.07,1.03,4586,203383,491520,2445312,6,39,24.0,2,0.0513,2,109.16,WAITING
+2026-10-17T19:23:20.687586,mitigation-test-operational-7b45954b67-ft85n,operational,1,28,0.0,79.07,1.03,4456,203251,32768,2523136,6,51,72.0,2,0.0392,12,114.61,PROCESSING
+2026-10-17T19:23:31.883333,mitigation-test-operational-7b45954b67-ft85n,operational,1,28,0.0,79.07,1.03,4652,203383,495616,2977792,6,56,30.0,2,0.0357,5,97.65,SUSPENDED
+2026-10-17T19:23:42.551335,mitigation-test-operational-7b45954b67-ft85n,operational,1,28,0.0,79.07,1.03,4582,203383,753664,2625536,6,62,36.0,2,0.0323,6,82.99,ACTIVE
+2026-10-17T19:23:53.202680,mitigation-test-operational-7b45954b67-ft85n,operational,1,28,0.0,79.07,1.03,4582,203383,454656,2363392,6,67,30.0,2,0.0299,5,96.09,ACTIVE
+2026-10-17T19:24:04.153691,mitigation-test-operational-7b45954b67-ft85n,operational,1,28,0.0,79.07,1.03,4449,203251,684032,2879488,6,69,12.0,2,0.029,2,116.31,PROCESSING
+2026-10-17T19:24:15.009728,mitigation-test-operational-7b45954b67-ft85n,operational,1,28,0.0,79.07,1.03,4586,203383,360448,2646016,6,76,42.0,2,0.0263,7,98.39,PROCESSING
+2026-10-17T19:24:26.071724,mitigation-test-operational-7b45954b67-ft85n,operational,1,28,0.0,79.07,1.03,4588,203383,274432,2670592,6,88,72.0,2,0.0227,12,75.29,WAITING
+2026-10-17T19:24:37.878835,mitigation-test-operational-7b45954b67-ft85n,operational,1,28,0.0,79.07,1.03,4583,203383,253952,2965504,6,100,72.0,2,0.02,11,90.1,PROCESSING
+2026-10-17T19:24:49.037682,mitigation-test-operational-7b45954b67-ft85n,operational,1,28,0.0,79.07,1.03,6704,204343,520192,3264512,6,110,60.0,3,0.0273,10,97.25,SUSPENDED
+2026-10-17T19:24:59.947247,mitigation-test-operational-7b45954b67-ft85n,operational,1,28,0.0,79.07,1.03,4588,203664,397312,2416640,6,116,36.0,3,0.0259,5,115.65,PROCESSING
+2026-10-17T19:25:11.547110,mitigation-test-operational-7b45954b67-ft85n,operational,1,28,0.0,79.07,1.03,4516,203664,94208,3080192,6,123,42.0,4,0.0325,4,124.68,IDLE

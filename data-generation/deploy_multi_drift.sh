@@ -108,12 +108,12 @@ echo "  - Operational:    2 agents (drift type 4)"
 echo "  - TOTAL:          11 agents"
 
 echo ""
-echo "Data collection location: $DATA_DIR/multi_drift_dataset.csv"
+echo "Data collection location: $DATA_DIR/multi_drift_dataset__<agent_id>.csv (one file per agent)"
 echo ""
 echo "Monitoring commands:"
 echo "  Watch pods:      kubectl get pods -l app=agent -w"
 echo "  View logs:       kubectl logs -l app=agent --tail=20 -f"
-echo "  Check data:      sudo tail -f $DATA_DIR/multi_drift_dataset.csv"
+echo "  Check data:      sudo tail -f $DATA_DIR/multi_drift_dataset__*.csv"
 echo "  Pod by type:     kubectl get pods -l drift-category=performance"
 echo ""
 echo "Drift will activate after 60 seconds in each drift agent."
@@ -129,18 +129,19 @@ monitor_data() {
     echo ""
     
     while true; do
-        if [ -f "$DATA_DIR/multi_drift_dataset.csv" ]; then
-            LINES=$(wc -l < "$DATA_DIR/multi_drift_dataset.csv")
-            NORMAL=$(grep ",normal," "$DATA_DIR/multi_drift_dataset.csv" | wc -l || echo 0)
-            PERF=$(grep ",performance," "$DATA_DIR/multi_drift_dataset.csv" | wc -l || echo 0)
-            RESOURCE=$(grep ",resource," "$DATA_DIR/multi_drift_dataset.csv" | wc -l || echo 0)
-            COMM=$(grep ",communication," "$DATA_DIR/multi_drift_dataset.csv" | wc -l || echo 0)
-            OPER=$(grep ",operational," "$DATA_DIR/multi_drift_dataset.csv" | wc -l || echo 0)
-            
+        FILES=$(ls "$DATA_DIR"/multi_drift_dataset__*.csv 2>/dev/null)
+        if [ -n "$FILES" ]; then
+            LINES=$(cat $FILES | wc -l)
+            NORMAL=$(cat $FILES | grep ",normal," | wc -l || echo 0)
+            PERF=$(cat $FILES | grep ",performance," | wc -l || echo 0)
+            RESOURCE=$(cat $FILES | grep ",resource," | wc -l || echo 0)
+            COMM=$(cat $FILES | grep ",communication," | wc -l || echo 0)
+            OPER=$(cat $FILES | grep ",operational," | wc -l || echo 0)
+
             clear
             echo "Data Collection Status"
             echo "======================"
-            echo "Total Records:        $LINES"
+            echo "Total Records (incl. headers, one per file): $LINES"
             echo ""
             echo "By Drift Type:"
             echo "  Normal:             $NORMAL"
@@ -149,11 +150,13 @@ monitor_data() {
             echo "  Communication:      $COMM"
             echo "  Operational:        $OPER"
             echo ""
-            echo "Latest 5 records:"
-            echo "----------------"
-            sudo tail -5 "$DATA_DIR/multi_drift_dataset.csv" | column -t -s ','
+            echo "Latest record per agent:"
+            echo "------------------------"
+            for f in $FILES; do
+                tail -1 "$f" | column -t -s ','
+            done
         else
-            echo "Waiting for data file to be created..."
+            echo "Waiting for data files to be created..."
         fi
         sleep 5
     done
