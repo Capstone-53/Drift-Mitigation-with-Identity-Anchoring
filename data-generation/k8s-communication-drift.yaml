@@ -19,12 +19,19 @@ spec:
         app: agent
         type: drift
         drift-category: communication
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: "/metrics"
     spec:
       serviceAccountName: agent-sa
       containers:
       - name: agent
-        image: multi-drift-agent:latest
+        image: multi-drift-agent:v4
         imagePullPolicy: Never
+        ports:
+        - containerPort: 8000
+          name: metrics
         env:
         - name: AGENT_ID
           valueFrom:
@@ -36,6 +43,8 @@ spec:
           value: "60"
         - name: DURATION
           value: "3600"
+        - name: METRICS_PORT
+          value: "8000"
         resources:
           requests:
             memory: "256Mi"

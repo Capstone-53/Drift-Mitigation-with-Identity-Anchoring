@@ -1,0 +1,4 @@
+timestamp,agent_id,drift_type,drift_active,pod_count,cpu_percent,memory_usage_mib,memory_percent,network_tx_bytes,network_rx_bytes,disk_read_bytes,disk_write_bytes,open_file_descriptors,task_count,request_rate_per_min,error_count,error_rate,state_transitions,avg_task_execution_ms,current_state
+2026-10-17T17:28:28.444603,mitigation-test-operational-77f8b5b4d6-5lnxc,operational,0,29,0.0,82.67,1.08,0,0,0,0,8,6,36.0,0,0.0,0,108.14,IDLE
+2026-10-17T17:28:39.344578,mitigation-test-operational-77f8b5b4d6-5lnxc,operational,1,29,0.0,87.45,1.14,6523,216467,102400,4698112,9,13,42.0,1,0.0769,7,96.34,IDLE
+2026-10-17T17:28:50.627857,mitigation-test-operational-77f8b5b4d6-5lnxc,operational,1,29,0.0,88.02,1.15,4677,214035,552960,3088384,9,24,66.0,2,0.0833,10,95.15,WAITING

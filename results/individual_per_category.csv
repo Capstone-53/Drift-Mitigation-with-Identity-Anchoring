@@ -1,0 +1,5 @@
+category,runs,positive_rows,recall,steady_recall,single_sample_recall,category_accuracy,ambiguous_rate,latency_s_median,latency_s_p90,latency_samples_median,runs_detected,runs_undetected
+performance,6,8494,99.2,99.8,100.0,99.6,0.4,13.735323000000001,15.765883,2.0,60,0
+resource,6,10695,99.3,99.8,100.0,99.9,0.1,10.8543725,11.892878,2.0,60,0
+communication,6,10605,93.7,94.2,96.0,92.7,2.2,11.072033999999999,13.546824,2.0,60,0
+operational,6,10508,80.7,81.1,83.1,90.5,2.5,11.224967,371.616201,2.0,58,2

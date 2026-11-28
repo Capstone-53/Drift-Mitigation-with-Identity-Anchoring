@@ -8,7 +8,8 @@ RUN pip install --no-cache-dir \
     kubernetes \
     grpcio \
     grpcio-tools \
-    cryptography
+    cryptography \
+    prometheus_client==0.20.0
 
 COPY . .
 

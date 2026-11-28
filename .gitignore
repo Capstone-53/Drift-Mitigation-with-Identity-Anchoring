@@ -1,12 +1,11 @@
-# Virtual environments
+# Python
+__pycache__/
+*.py[cod]
 .venv/
 venv/
-env/
 
-# Environment variables / secrets
-.env
-.env.*
-
-# OS files
+# OS / editor
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/

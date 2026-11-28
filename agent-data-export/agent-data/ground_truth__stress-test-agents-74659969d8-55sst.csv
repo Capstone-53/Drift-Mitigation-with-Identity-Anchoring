@@ -1,0 +1,11 @@
+event,agent_id,drift_type,timestamp
+drift_start,stress-test-agents-74659969d8-55sst,communication,2026-10-20T03:54:05.368610
+drift_end,stress-test-agents-74659969d8-55sst,communication,2026-10-20T04:02:40.619449
+drift_start,stress-test-agents-74659969d8-55sst,communication,2026-10-20T04:11:51.531577
+drift_end,stress-test-agents-74659969d8-55sst,communication,2026-10-20T04:21:02.447803
+drift_start,stress-test-agents-74659969d8-55sst,operational,2026-10-20T04:30:13.361466
+drift_end,stress-test-agents-74659969d8-55sst,operational,2026-10-20T04:39:33.489015
+drift_start,stress-test-agents-74659969d8-55sst,communication,2026-10-20T17:39:04.529510
+drift_end,stress-test-agents-74659969d8-55sst,communication,2026-10-20T17:48:29.663528
+drift_start,stress-test-agents-74659969d8-55sst,resource,2026-10-20T18:08:44.979464
+drift_end,stress-test-agents-74659969d8-55sst,resource,2026-10-20T18:19:27.831867

@@ -1,0 +1,9 @@
+event,agent_id,drift_type,timestamp
+drift_start,stress-test-agents-74659969d8-lv55j,performance,2026-10-22T03:42:45.177251
+drift_end,stress-test-agents-74659969d8-lv55j,performance,2026-10-22T03:52:00.201290
+drift_start,stress-test-agents-74659969d8-lv55j,communication,2026-10-22T04:01:11.102813
+drift_start,stress-test-agents-74659969d8-lv55j,operational,2026-10-22T05:16:13.129515
+drift_end,stress-test-agents-74659969d8-lv55j,operational,2026-10-22T05:31:49.359319
+drift_start,stress-test-agents-74659969d8-lv55j,communication,2026-10-22T17:34:31.257679
+drift_start,stress-test-agents-74659969d8-lv55j,communication,2026-10-25T16:10:31.540760
+drift_end,stress-test-agents-74659969d8-lv55j,communication,2026-10-25T16:19:26.468299

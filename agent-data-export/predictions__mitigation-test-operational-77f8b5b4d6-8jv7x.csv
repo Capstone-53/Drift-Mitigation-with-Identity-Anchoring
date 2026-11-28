@@ -1,0 +1,10 @@
+timestamp,agent_id,anomaly_score,is_drift,confirmed,predicted_category,ground_truth_drift_active,ground_truth_drift_type,verdict_match,category_match
+2026-10-17T18:40:07.507626,mitigation-test-operational-77f8b5b4d6-8jv7x,0.024921,1,0,resource,1,operational,0,
+2026-10-17T18:40:07.507626,mitigation-test-operational-77f8b5b4d6-8jv7x,0.024921,1,0,resource,1,operational,0,
+2026-10-17T18:40:07.507626,mitigation-test-operational-77f8b5b4d6-8jv7x,0.024921,1,0,resource,1,operational,0,
+2026-10-17T18:40:07.507626,mitigation-test-operational-77f8b5b4d6-8jv7x,0.024921,1,0,resource,1,operational,0,
+2026-10-17T18:40:07.507626,mitigation-test-operational-77f8b5b4d6-8jv7x,0.024921,1,0,resource,1,operational,0,
+2026-10-17T18:40:07.507626,mitigation-test-operational-77f8b5b4d6-8jv7x,0.012848,1,0,ambiguous,1,operational,0,
+2026-10-17T18:40:07.507626,mitigation-test-operational-77f8b5b4d6-8jv7x,0.012848,1,0,ambiguous,1,operational,0,
+2026-10-17T18:40:07.507626,mitigation-test-operational-77f8b5b4d6-8jv7x,0.012848,1,0,ambiguous,1,operational,0,
+2026-10-17T18:40:07.507626,mitigation-test-operational-77f8b5b4d6-8jv7x,0.012848,1,0,ambiguous,1,operational,0,

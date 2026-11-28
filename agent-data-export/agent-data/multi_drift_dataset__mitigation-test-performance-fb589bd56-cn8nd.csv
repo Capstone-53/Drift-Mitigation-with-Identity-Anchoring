@@ -1,0 +1,10 @@
+timestamp,agent_id,drift_type,drift_active,pod_count,cpu_percent,memory_usage_mib,memory_percent,network_tx_bytes,network_rx_bytes,disk_read_bytes,disk_write_bytes,open_file_descriptors,task_count,request_rate_per_min,error_count,error_rate,state_transitions,avg_task_execution_ms,current_state
+2026-10-19T16:59:30.297594,mitigation-test-performance-fb589bd56-cn8nd,performance,0,28,0.0,75.08,0.98,0,0,0,0,5,6,36.0,1,0.1667,0,115.26,IDLE
+2026-10-19T16:59:43.590056,mitigation-test-performance-fb589bd56-cn8nd,performance,1,28,0.0,78.74,1.03,8141,224437,106496,4706304,6,12,36.0,3,0.25,0,520.0,IDLE
+2026-10-19T16:59:56.747624,mitigation-test-performance-fb589bd56-cn8nd,performance,1,28,0.0,79.02,1.03,4578,221543,28672,3432448,6,18,36.0,4,0.2222,0,497.37,IDLE
+2026-10-19T17:00:10.304394,mitigation-test-performance-fb589bd56-cn8nd,performance,1,28,0.0,79.16,1.03,4713,221477,0,3579904,6,24,36.0,6,0.25,0,560.9,IDLE
+2026-10-19T17:00:23.334914,mitigation-test-performance-fb589bd56-cn8nd,performance,1,28,0.0,79.16,1.03,6681,222372,24576,2850816,6,30,36.0,10,0.3333,0,477.07,IDLE
+2026-10-19T17:00:37.067009,mitigation-test-performance-fb589bd56-cn8nd,performance,1,28,0.0,79.16,1.03,4651,221411,172032,3977216,6,36,36.0,12,0.3333,0,593.64,IDLE
+2026-10-19T17:00:49.888931,mitigation-test-performance-fb589bd56-cn8nd,performance,1,28,0.0,79.16,1.03,4647,221477,204800,2908160,6,42,36.0,15,0.3571,0,442.24,IDLE
+2026-10-19T17:01:01.358275,mitigation-test-performance-fb589bd56-cn8nd,performance,1,29,0.0,78.88,1.03,4649,221477,3825664,9592832,6,48,36.0,16,0.3333,0,215.89,IDLE
+2026-10-19T17:01:13.276216,mitigation-test-performance-fb589bd56-cn8nd,performance,1,29,0.0,78.88,1.03,6709,228401,638976,2514944,6,54,36.0,17,0.3148,0,287.73,IDLE

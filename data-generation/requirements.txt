@@ -1,2 +1,3 @@
 kubernetes==29.0.0
 psutil==5.9.8
+prometheus_client==0.20.0

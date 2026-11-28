@@ -1,0 +1,6 @@
+event,agent_id,drift_type,timestamp
+drift_start,stress-test-agents-74659969d8-pfrdt,operational,2026-10-21T08:04:26.950828
+drift_start,stress-test-agents-74659969d8-pfrdt,communication,2026-10-21T17:21:48.024293
+drift_end,stress-test-agents-74659969d8-pfrdt,communication,2026-10-21T17:30:23.629327
+drift_start,stress-test-agents-74659969d8-pfrdt,resource,2026-10-21T17:39:34.576666
+drift_end,stress-test-agents-74659969d8-pfrdt,resource,2026-10-21T17:48:45.527345

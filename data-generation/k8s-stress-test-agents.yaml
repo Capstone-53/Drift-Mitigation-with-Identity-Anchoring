@@ -1,0 +1,71 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stress-test-agents
+  labels:
+    app: agent
+    type: stress
+spec:
+  replicas: 4  # 4 agents independently rolling their own random schedule
+  selector:
+    matchLabels:
+      app: agent
+      type: stress
+  template:
+    metadata:
+      labels:
+        app: agent
+        type: stress
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: "/metrics"
+    spec:
+      serviceAccountName: agent-sa
+      containers:
+      - name: agent
+        image: multi-drift-agent:v4
+        imagePullPolicy: Never
+        # Same image as the fixed-type agents - just run the other
+        # script that's baked into it (see Dockerfile.multi-drift).
+        command: ["python3", "/app/stress_test_agent.py"]
+        ports:
+        - containerPort: 8000
+          name: metrics
+        env:
+        - name: AGENT_ID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: DRIFT_TYPES
+          value: "performance,resource,communication,operational"
+        - name: MIN_NORMAL_SECONDS
+          value: "90"
+        - name: MAX_NORMAL_SECONDS
+          value: "240"
+        - name: MIN_DRIFT_SECONDS
+          value: "60"
+        - name: MAX_DRIFT_SECONDS
+          value: "180"
+        - name: REDRIFT_PROBABILITY
+          value: "0.7"  # after returning to normal, 70% chance of another episode each dwell check
+        - name: DURATION
+          value: "3600"  # 1 hour - long enough for several normal<->drift cycles
+        - name: METRICS_PORT
+          value: "8000"
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        volumeMounts:
+        - name: data-volume
+          mountPath: /data
+      volumes:
+      - name: data-volume
+        hostPath:
+          path: /mnt/agent-data
+          type: DirectoryOrCreate
+      restartPolicy: Always

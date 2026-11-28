@@ -1,12 +1,29 @@
 FROM python:3.11-slim
 
+# Without this, Python block-buffers stdout whenever it isn't a TTY
+# (always true in a container) - print() output can sit unflushed for
+# a long time, making `kubectl logs -f` look empty/stuck even though
+# the process is working fine. Unbuffered is also what makes `kubectl
+# logs -f ... | grep ...` actually show things as they happen.
+ENV PYTHONUNBUFFERED=1
+
 WORKDIR /app
+
+# iptables: the monitor image doubles as the image of the "network fence"
+# ephemeral container (see mitigation/enforcer.py) that isolates a pod on
+# clusters whose CNI does not enforce NetworkPolicy.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends iptables \
+    && rm -rf /var/lib/apt/lists/*
 
 RUN pip install --no-cache-dir \
     kubernetes==29.0.0 \
     scikit-learn==1.4.2 \
     numpy==1.26.4 \
-    requests==2.31.0
+    requests==2.31.0 \
+    prometheus_client==0.20.0
+
+EXPOSE 8001
 
 # Bring in all three code layers this pod needs
 COPY monitor/realtime_monitor.py /app/monitor/

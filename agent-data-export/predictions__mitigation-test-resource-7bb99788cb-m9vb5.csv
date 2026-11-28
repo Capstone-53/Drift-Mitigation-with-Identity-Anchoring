@@ -1,0 +1,17 @@
+timestamp,agent_id,anomaly_score,is_drift,confirmed,predicted_category,ground_truth_drift_active,ground_truth_drift_type,verdict_match,category_match
+2026-10-19T04:08:13.077486,mitigation-test-resource-7bb99788cb-m9vb5,0.064904,1,0,resource,1,resource,0,
+2026-10-19T04:08:23.947303,mitigation-test-resource-7bb99788cb-m9vb5,0.092619,1,1,resource,1,resource,1,1
+2026-10-19T04:08:34.790024,mitigation-test-resource-7bb99788cb-m9vb5,0.104544,1,1,resource,1,resource,1,1
+2026-10-19T04:08:45.582514,mitigation-test-resource-7bb99788cb-m9vb5,0.047954,1,1,resource,1,resource,1,1
+2026-10-19T04:08:13.077486,mitigation-test-resource-7bb99788cb-m9vb5,0.064904,1,0,resource,1,resource,0,
+2026-10-19T04:08:23.947303,mitigation-test-resource-7bb99788cb-m9vb5,0.092619,1,1,resource,1,resource,1,1
+2026-10-19T04:08:34.790024,mitigation-test-resource-7bb99788cb-m9vb5,0.104544,1,1,resource,1,resource,1,1
+2026-10-19T04:08:45.582514,mitigation-test-resource-7bb99788cb-m9vb5,0.047954,1,1,resource,1,resource,1,1
+2026-10-19T04:08:13.077486,mitigation-test-resource-7bb99788cb-m9vb5,0.064904,1,0,resource,1,resource,0,
+2026-10-19T04:08:23.947303,mitigation-test-resource-7bb99788cb-m9vb5,0.092619,1,1,resource,1,resource,1,1
+2026-10-19T04:08:34.790024,mitigation-test-resource-7bb99788cb-m9vb5,0.104544,1,1,resource,1,resource,1,1
+2026-10-19T04:08:45.582514,mitigation-test-resource-7bb99788cb-m9vb5,0.047954,1,1,resource,1,resource,1,1
+2026-10-19T04:08:13.077486,mitigation-test-resource-7bb99788cb-m9vb5,0.064904,1,0,resource,1,resource,0,
+2026-10-19T04:08:23.947303,mitigation-test-resource-7bb99788cb-m9vb5,0.092619,1,1,resource,1,resource,1,1
+2026-10-19T04:08:34.790024,mitigation-test-resource-7bb99788cb-m9vb5,0.104544,1,1,resource,1,resource,1,1
+2026-10-19T04:08:45.582514,mitigation-test-resource-7bb99788cb-m9vb5,0.047954,1,1,resource,1,resource,1,1
